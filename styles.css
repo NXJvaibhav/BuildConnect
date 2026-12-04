@@ -2923,3 +2923,8 @@ p {
     margin: -4.5px 0 0 -4.5px;
   }
 }
+
+/* The category cards reveal themselves, so let their photos reveal with them. */
+.category-card.is-visible .category-media.reveal-mask {
+  clip-path: inset(0 0 0 0 round 16px);
+}
