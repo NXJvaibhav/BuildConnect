@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BuildConnect — Every project starts with the right connection</title>
+  <meta name="description" content="Find skilled construction & renovation professionals, explore interactive 3D architectural portfolios, compare estimates, and manage every project milestone in one modern workspace." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="./assets/hero-architecture.jpg" fetchpriority="high" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Persistent Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <button type="button" class="brand-logo" data-route="home" aria-label="BuildConnect Home">
+        <span class="brand-mark" id="brand-mark-slot"></span>
+        <span class="brand-wordmark">BuildConnect</span>
+        <span class="brand-pill">2.0</span>
+      </button>
+
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button type="button" class="nav-link active" data-route="home">Overview</button>
+        <button type="button" class="nav-link" data-route="discover">Discover Pros</button>
+        <button type="button" class="nav-link" data-route="estimator">Cost Estimator</button>
+        <button type="button" class="nav-link" data-route="dashboard">Workspace</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btn-open-ai" aria-label="Open BuildConnect AI Assistant" title="BuildConnect AI Assistant">
+          <span class="icon-slot" data-icon="sparkles"></span>
+          <span class="hide-sm">AI Brief</span>
+        </button>
+
+        <button type="button" class="icon-btn notif-btn" id="btn-notifications" aria-label="Open notifications" aria-haspopup="true" aria-expanded="false">
+          <span class="icon-slot" data-icon="bell"></span>
+          <span class="notif-dot" id="notif-unread-dot" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="btn btn-secondary btn-sm hide-md" id="btn-join-pro">Join as Pro</button>
+        <button type="button" class="btn btn-primary btn-sm" data-route="dashboard">Open Workspace</button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="btn-mobile-menu" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span class="icon-slot" data-icon="menu"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <button type="button" class="mobile-nav-link" data-route="home">Overview</button>
+        <button type="button" class="mobile-nav-link" data-route="discover">Discover Professionals</button>
+        <button type="button" class="mobile-nav-link" data-route="estimator">Smart Cost Estimator</button>
+        <button type="button" class="mobile-nav-link" data-route="dashboard">Project Workspace</button>
+        <button type="button" class="mobile-nav-link" id="mobile-join-pro">Join as a Professional</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main SPA View Container -->
+  <main id="main-content" tabindex="-1">
+    <div id="view-root" class="view-root"></div>
+  </main>
+
+  <!-- Slide-out Notification Panel -->
+  <aside class="slide-panel" id="notification-panel" role="dialog" aria-modal="true" aria-labelledby="notif-panel-title" hidden>
+    <div class="slide-panel-backdrop" data-close-panel="notification-panel"></div>
+    <div class="slide-panel-body">
+      <div class="slide-panel-header">
+        <div>
+          <h2 id="notif-panel-title" class="panel-title">Notifications</h2>
+          <p class="panel-sub">Live project & quotation updates</p>
+        </div>
+        <div class="panel-header-actions">
+          <button type="button" class="btn-link" id="btn-mark-all-read">Mark all read</button>
+          <button type="button" class="icon-btn" data-close-panel="notification-panel" aria-label="Close notifications">
+            <span class="icon-slot" data-icon="close"></span>
+          </button>
+        </div>
+      </div>
+      <div class="notif-list" id="notif-list"></div>
+    </div>
+  </aside>
+
+  <!-- Floating Comparison Tray -->
+  <div class="compare-tray" id="compare-tray" hidden aria-live="polite">
+    <div class="compare-tray-inner">
+      <div class="compare-tray-info">
+        <span class="compare-count-badge" id="compare-count">0</span>
+        <div>
+          <strong>Compare Professionals</strong>
+          <span class="compare-names" id="compare-names">Select up to 3 professionals</span>
+        </div>
+      </div>
+      <div class="compare-tray-actions">
+        <button type="button" class="btn-link" id="btn-clear-compare">Clear</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-open-compare">Compare Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BuildConnect AI Assistant Drawer -->
+  <aside class="ai-drawer" id="ai-drawer" role="dialog" aria-modal="true" aria-labelledby="ai-drawer-title" hidden>
+    <div class="ai-drawer-header">
+      <div class="ai-badge-row">
+        <span class="ai-sparkle-orb" data-icon="sparkles"></span>
+        <div>
+          <h2 id="ai-drawer-title">BuildConnect AI Assistant</h2>
+          <p>Requirement scoping & smart enquiry prep</p>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" id="btn-close-ai" aria-label="Close AI assistant">
+        <span class="icon-slot" data-icon="close"></span>
+      </button>
+    </div>
+    <div class="ai-messages" id="ai-messages"></div>
+    <div class="ai-quick-prompts" id="ai-quick-prompts">
+      <button type="button" class="chip-btn" data-ai-prompt="Renovate a 1,400 sq.ft 3BHK living room & kitchen in Baner, Pune">3BHK Renovation · Baner</button>
+      <button type="button" class="chip-btn" data-ai-prompt="Need herringbone oak flooring and limewash paint for 950 sq.ft">Flooring & Limewash</button>
+      <button type="button" class="chip-btn" data-ai-prompt="Looking for an architect for a modern villa extension">Villa Architecture</button>
+    </div>
+    <form class="ai-input-form" id="ai-input-form">
+      <label for="ai-input" class="sr-only">Describe your construction or renovation project</label>
+      <input type="text" id="ai-input" placeholder="Describe your room size, city, or scope..." autocomplete="off" />
+      <button type="submit" class="btn btn-primary btn-sm" aria-label="Send message">
+        <span class="icon-slot" data-icon="send"></span>
+      </button>
+    </form>
+  </aside>
+
+  <!-- Generic Reusable Modal Root -->
+  <div class="modal-overlay" id="modal-root" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog" id="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Dialog</h2>
+        <button type="button" class="icon-btn" id="modal-close-btn" aria-label="Close modal">
+          <span class="icon-slot" data-icon="close"></span>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./app.js"></script>
+
+</body>
+</html>
