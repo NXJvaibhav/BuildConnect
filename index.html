@@ -8,6 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    try {
+      if (localStorage.getItem('buildconnect-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch {}
+  </script>
   <link rel="preload" as="image" href="./assets/hero-architecture.jpg" fetchpriority="high" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -39,6 +46,11 @@
         <button type="button" class="icon-btn notif-btn" id="btn-notifications" aria-label="Open notifications" aria-haspopup="true" aria-expanded="false">
           <span class="icon-slot" data-icon="bell"></span>
           <span class="notif-dot" id="notif-unread-dot" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="icon-btn theme-toggle" id="btn-theme-toggle" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
+          <span class="theme-toggle-icon" id="theme-toggle-icon" aria-hidden="true">☼</span>
+          <span class="theme-toggle-label" id="theme-toggle-label">Light</span>
         </button>
 
         <button type="button" class="btn btn-secondary btn-sm hide-md" id="btn-join-pro">Join as Pro</button>
@@ -150,7 +162,49 @@
   <!-- Toast Stack -->
   <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
 
+  <!-- Decorative cursor effect for mouse users; hidden on touch devices. -->
+  <div class="neon-cursor" aria-hidden="true">
+    <span class="cursor-glow"></span>
+    <span class="cursor-trail"></span>
+    <span class="cursor-main"></span>
+  </div>
+
   <script type="module" src="./app.js"></script>
+  <script src="./neon-cursor.js" defer></script>
+  <script type="module">
+    (() => {
+      const root = document.documentElement;
+      const toggle = document.getElementById('btn-theme-toggle');
+      const label = document.getElementById('theme-toggle-label');
+      const icon = document.getElementById('theme-toggle-icon');
+      const storageKey = 'buildconnect-theme';
+
+      function applyTheme(theme) {
+        const isLight = theme === 'light';
+        root.dataset.theme = isLight ? 'light' : 'dark';
+        toggle?.setAttribute('aria-pressed', String(isLight));
+        toggle?.setAttribute('aria-label', `Switch to ${isLight ? 'dark' : 'light'} mode`);
+        if (toggle) toggle.title = `Switch to ${isLight ? 'dark' : 'light'} mode`;
+        if (label) label.textContent = isLight ? 'Dark' : 'Light';
+        if (icon) icon.textContent = isLight ? '☾' : '☼';
+      }
+
+      let savedTheme = 'dark';
+      try {
+        const storedTheme = localStorage.getItem(storageKey);
+        if (storedTheme === 'light' || storedTheme === 'dark') savedTheme = storedTheme;
+      } catch {}
+
+      applyTheme(savedTheme);
+      toggle?.addEventListener('click', () => {
+        const nextTheme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        applyTheme(nextTheme);
+        try {
+          localStorage.setItem(storageKey, nextTheme);
+        } catch {}
+      });
+    })();
+  </script>
 
 </body>
 </html>
