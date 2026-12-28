@@ -265,7 +265,18 @@ const MARATHI = {
   'Work Email': 'कामाचा ईमेल',
   'Submit Verification Application (Demo)': 'सत्यापन अर्ज सबमिट करा (डेमो)',
   'View Matching Pros': 'जुळणारे व्यावसायिक पाहा',
-  'Send Message': 'संदेश पाठवा'
+  'Send Message': 'संदेश पाठवा',
+
+  'How does BuildConnect verify professionals on the platform?': 'BuildConnect प्लॅटफॉर्मवर व्यावसायिकांची पडताळणी कशी करते?',
+  'Every studio and contractor completes identity verification, business registration checks, portfolio project audits, and reference verification before receiving a Verified badge.': 'सत्यापित बॅज मिळण्यापूर्वी प्रत्येक स्टुडिओ आणि कंत्राटदाराची ओळख पडताळणी, व्यवसाय नोंदणी तपासणी, प्रकल्पांच्या कामाची तपासणी आणि संदर्भ पडताळणी पूर्ण केली जाते.',
+  'Are the cost calculator and comparison figures binding quotes?': 'खर्च अंदाजक आणि तुलनात्मक आकडे अंतिम कोटेशन आहेत का?',
+  'No. Smart Cost Estimator outputs and comparison baseline figures are clearly labeled as illustrative estimates to help you plan scope. Formal quotations are issued directly by your chosen professional after reviewing requirements.': 'नाही. स्मार्ट खर्च अंदाजक आणि तुलनात्मक आकडे केवळ कामाचे नियोजन करण्यासाठी उदाहरणार्थ अंदाज आहेत. तुमच्या गरजा तपासल्यानंतर निवडलेले व्यावसायिक थेट अधिकृत कोटेशन देतात.',
+  'Can I manage multiple quotes and project milestones in one place?': 'मी एकाच ठिकाणी अनेक कोटेशन आणि प्रकल्पाचे टप्पे सांभाळू शकतो का?',
+  'Yes. The BuildConnect Workspace combines enquiry tracking, side-by-side professional comparison, milestone timelines, messaging, and file sharing in a unified dashboard for both customers and contractors.': 'होय. BuildConnect कार्यक्षेत्र ग्राहक आणि कंत्राटदार दोघांसाठी चौकशीचा मागोवा, व्यावसायिकांची तुलना, कामाचे वेळापत्रक, संदेश आणि फाइल शेअरिंग एकाच डॅशबोर्डवर देते.',
+  'How do interactive 3D models and Before-and-After views work?': 'परस्परसंवादी ३डी मॉडेल आणि आधी-नंतर दृश्ये कशी काम करतात?',
+  'Professionals can attach 3D spatial previews and aligned before/after project photographs directly to their portfolios, letting you rotate designs and inspect real transformation craft before shortlisting.': 'व्यावसायिक त्यांच्या कामाच्या नमुन्यांमध्ये ३डी मॉडेल आणि आधी-नंतरचे फोटो जोडू शकतात, ज्यामुळे तुम्ही निवड करण्यापूर्वी डिझाइन फिरवून आणि कामाची गुणवत्ता पाहू शकता.',
+  'Is BuildConnect built for independent trades as well as design studios?': 'BuildConnect स्वतंत्र कारागीर आणि डिझाइन स्टुडिओ दोघांसाठी बनवले आहे का?',
+  'Yes. Architects, interior studios, modular fabricators, flooring specialists, painters, and turnkey general contractors can all set up a branded storefront and manage leads inside BuildConnect.': 'होय. वास्तुविशारद, इंटिरियर स्टुडिओ, मॉड्युलर फर्निचर कारागीर, फ्लोअरिंग तज्ज्ञ, रंगारी आणि सर्वसमावेशक कंत्राटदार हे सर्व BuildConnect वर स्वतःचे प्रोफाइल तयार करून कामे सांभाळू शकतात.'
 };
 
 const textOriginals = new WeakMap();
