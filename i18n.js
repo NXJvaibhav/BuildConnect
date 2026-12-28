@@ -276,7 +276,26 @@ const MARATHI = {
   'How do interactive 3D models and Before-and-After views work?': 'परस्परसंवादी ३डी मॉडेल आणि आधी-नंतर दृश्ये कशी काम करतात?',
   'Professionals can attach 3D spatial previews and aligned before/after project photographs directly to their portfolios, letting you rotate designs and inspect real transformation craft before shortlisting.': 'व्यावसायिक त्यांच्या कामाच्या नमुन्यांमध्ये ३डी मॉडेल आणि आधी-नंतरचे फोटो जोडू शकतात, ज्यामुळे तुम्ही निवड करण्यापूर्वी डिझाइन फिरवून आणि कामाची गुणवत्ता पाहू शकता.',
   'Is BuildConnect built for independent trades as well as design studios?': 'BuildConnect स्वतंत्र कारागीर आणि डिझाइन स्टुडिओ दोघांसाठी बनवले आहे का?',
-  'Yes. Architects, interior studios, modular fabricators, flooring specialists, painters, and turnkey general contractors can all set up a branded storefront and manage leads inside BuildConnect.': 'होय. वास्तुविशारद, इंटिरियर स्टुडिओ, मॉड्युलर फर्निचर कारागीर, फ्लोअरिंग तज्ज्ञ, रंगारी आणि सर्वसमावेशक कंत्राटदार हे सर्व BuildConnect वर स्वतःचे प्रोफाइल तयार करून कामे सांभाळू शकतात.'
+  'Yes. Architects, interior studios, modular fabricators, flooring specialists, painters, and turnkey general contractors can all set up a branded storefront and manage leads inside BuildConnect.': 'होय. वास्तुविशारद, इंटिरियर स्टुडिओ, मॉड्युलर फर्निचर कारागीर, फ्लोअरिंग तज्ज्ञ, रंगारी आणि सर्वसमावेशक कंत्राटदार हे सर्व BuildConnect वर स्वतःचे प्रोफाइल तयार करून कामे सांभाळू शकतात.',
+
+  'Turnkey living spaces, acoustic paneling, custom lighting & spatial redesign.': 'संपूर्ण राहण्याच्या जागा, अकॉस्टिक पॅनेलिंग, कस्टम लाइटिंग आणि जागेची पुनर्रचना.',
+  'Custom residences, structural blueprints, 3D BIM modeling & permit drawings.': 'कस्टम घरे, बांधकाम आराखडे, ३डी बीआयएम मॉडेलिंग आणि परवानगी नकाशे.',
+  'Modular cabinetry, natural stone islands, concealed appliances & millwork.': 'मॉड्युलर कॅबिनेट, नैसर्गिक दगडाचे आयलंड, लपवलेली उपकरणे आणि सुतारकाम.',
+  'Micro-cement, limewash textures, zero-VOC interior & weatherproof exterior coats.': 'मायक्रो-सिमेंट, लाइमवॉश टेक्सचर, झिरो-व्हीओसी आतील रंग आणि हवामानरोधक बाह्य रंग.',
+  'Herringbone engineered oak, Italian marble laying & seamless terrazzo pours.': 'हेरिंगबोन लाकडी फ्लोअरिंग, इटालियन संगमरवर बसवणे आणि टेराझो काम.',
+  'End-to-end civil construction, MEP coordination & milestone-tracked delivery.': 'संपूर्ण नागरी बांधकाम, एमईपी समन्वय आणि टप्प्याटप्प्याने काम पूर्ण करणे.',
+  'All Locations': 'सर्व ठिकाणे',
+  'Baner, Pune': 'बाणेर, पुणे',
+  'Wakad, Pune': 'वाकड, पुणे',
+  'Koregaon Park, Pune': 'कोरेगाव पार्क, पुणे',
+  'Bandra West, Mumbai': 'वांद्रे पश्चिम, मुंबई',
+  'Indiranagar, Bengaluru': 'इंदिरानगर, बेंगळुरू',
+  'Identity Verified': 'ओळख सत्यापित',
+  'Insured Studio': 'विमाधारक स्टुडिओ',
+  '3D BIM Enabled': '३डी बीआयएम सक्षम',
+  'Transparent BOQ breakdown': 'स्पष्ट बीओक्यू तपशील',
+  'Dedicated site supervisor': 'स्वतंत्र साइट पर्यवेक्षक',
+  '5-year structural workmanship warranty': '५ वर्षांची बांधकाम कामाची हमी'
 };
 
 const textOriginals = new WeakMap();
