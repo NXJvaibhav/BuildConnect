@@ -222,7 +222,50 @@ const MARATHI = {
   'Removed from saved professionals': 'जतन केलेल्या व्यावसायिकांमधून काढले',
   'Saved professional to your shortlist': 'व्यावसायिक आवडीच्या यादीत जतन केला',
   'You can compare up to 3 professionals at once': 'एकावेळी तीन व्यावसायिकांची तुलना करू शकता',
-  'Reset all filters': 'सर्व फिल्टर रीसेट करा'
+  'Reset all filters': 'सर्व फिल्टर रीसेट करा',
+
+  'Company & Trust': 'कंपनी आणि विश्वास',
+  'Help & FAQ': 'मदत आणि प्रश्नोत्तरे',
+  'BuildConnect AI Brief': 'BuildConnect एआय संक्षेप',
+  'Compare before and after renovation': 'नूतनीकरणापूर्वी आणि नंतरची तुलना करा',
+  'Demo Comparison': 'डेमो तुलना',
+  'Illustrative Comparison · Baner, Pune': 'उदाहरणार्थ तुलना · बाणेर, पुणे',
+  'Illustrative comparison data, not an active offer.': 'उदाहरणार्थ तुलनात्मक माहिती, ही प्रत्यक्ष ऑफर नाही.',
+  'Includes surface leveling, primer, materials & dust-free application estimate.': 'पृष्ठभाग समतल करणे, प्रायमर, साहित्य आणि धूळविरहित कामाचा अंदाज समाविष्ट.',
+  'Furniture project · 30 mins ago': 'फर्निचर प्रकल्प · ३० मिनिटांपूर्वी',
+  'In progress': 'सुरू आहे',
+  'Quotation pending': 'कोटेशन प्रतीक्षेत',
+  'Scheduled': 'नियोजित',
+  'Baner': 'बाणेर',
+  'Attribute': 'तपशील',
+  'Baseline Quote': 'प्राथमिक कोटेशन',
+  'Baseline Quote (Demo)': 'प्राथमिक कोटेशन (डेमो)',
+  'Experience': 'अनुभव',
+  'Rating': 'रेटिंग',
+  'Service Area': 'सेवा क्षेत्र',
+  'Portfolio': 'कामाचे नमुने',
+  'Action': 'कृती',
+  'Close': 'बंद करा',
+  'BuildConnect Workspace': 'BuildConnect कार्यक्षेत्र',
+  'Demo Trend': 'डेमो कल',
+  'Hover points to inspect illustrative monthly figures': 'मासिक आकडे पाहण्यासाठी बिंदूंवर माउस न्या',
+  'Baner 3BHK Living & Dining Renovation': 'बाणेर ३ बीएचके दिवाणखाना व जेवणाची खोली नूतनीकरण',
+  'Project Title': 'प्रकल्पाचे नाव',
+  'Category': 'श्रेणी',
+  'Neighborhood / City': 'परिसर / शहर',
+  'Estimated Budget (₹)': 'अंदाजित बजेट (₹)',
+  'Scope Notes': 'कामाचा तपशील',
+  'Floorplan / Inspiration Photo (Optional demo upload)': 'फ्लोअरप्लॅन / प्रेरणादायी फोटो (ऐच्छिक डेमो अपलोड)',
+  'Send Quotation Request': 'कोटेशन विनंती पाठवा',
+  'Quotation Request Sent!': 'कोटेशन विनंती पाठवली!',
+  'View in Workspace': 'कार्यक्षेत्रात पाहा',
+  'Studio or Business Name': 'स्टुडिओ किंवा व्यवसायाचे नाव',
+  'Primary Specialty': 'मुख्य कौशल्य',
+  'Primary City': 'मुख्य शहर',
+  'Work Email': 'कामाचा ईमेल',
+  'Submit Verification Application (Demo)': 'सत्यापन अर्ज सबमिट करा (डेमो)',
+  'View Matching Pros': 'जुळणारे व्यावसायिक पाहा',
+  'Send Message': 'संदेश पाठवा'
 };
 
 const textOriginals = new WeakMap();
@@ -247,6 +290,10 @@ function translate(value) {
   if (match) return `ग्राहक: ${match[1]}`;
   match = key.match(/^Studio: (.+)$/i);
   if (match) return `स्टुडिओ: ${match[1]}`;
+  match = key.match(/^(\d+) years?$/i);
+  if (match) return `${match[1]} वर्षे`;
+  match = key.match(/^(\d+) projects?$/i);
+  if (match) return `${match[1]} प्रकल्प`;
   return null;
 }
 
