@@ -20,6 +20,12 @@ import {
   renderEstimatorView,
   mountEstimatorInteractions
 } from './views-workspace.js';
+import {
+  applyLanguage,
+  getSavedLanguage,
+  observeLanguageChanges,
+  setLanguage
+} from './i18n.js';
 
 class BuildConnectApp {
   constructor() {
@@ -29,6 +35,7 @@ class BuildConnectApp {
     this.lastFocusedEl = null;
 
     this.state = {
+      language: getSavedLanguage(),
       route: 'home',
       activeProfileId: 'studio-kora',
       profilePortfolioCat: 'All',
@@ -75,7 +82,9 @@ class BuildConnectApp {
     };
 
     this._initShell();
+    applyLanguage(document.body, this.state.language);
     this.renderCurrentView(false);
+    observeLanguageChanges(() => this.state.language);
   }
 
   _initShell() {
@@ -88,6 +97,13 @@ class BuildConnectApp {
     });
 
     this.bindRouteTriggers(document);
+
+    document.querySelectorAll('[data-language-select]').forEach((select) => {
+      select.value = this.state.language;
+      select.addEventListener('change', () => {
+        this.state.language = setLanguage(select.value);
+      });
+    });
 
     // Mobile menu
     const mobileBtn = document.getElementById('btn-mobile-menu');
@@ -285,6 +301,7 @@ class BuildConnectApp {
       else if (this.state.route === 'estimator') html = renderEstimatorView(this.state);
 
       this.viewRoot.innerHTML = html;
+      applyLanguage(this.viewRoot, this.state.language);
       this.bindRouteTriggers(this.viewRoot);
 
       if (this.state.route === 'home') this.cleanupView = mountHomeInteractions(this.viewRoot, this);

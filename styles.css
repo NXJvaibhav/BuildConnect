@@ -281,6 +281,41 @@ p {
   gap: 8px;
 }
 
+.language-select {
+  min-height: 40px;
+  max-width: 104px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.language-select:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.mobile-language-select {
+  width: 100%;
+  margin-top: 8px;
+}
+
+html[lang="mr"] body {
+  font-family: var(--font-sans), "Nirmala UI", "Noto Sans Devanagari", sans-serif;
+}
+
+html[lang="mr"] h1,
+html[lang="mr"] h2,
+html[lang="mr"] h3,
+html[lang="mr"] h4 {
+  font-family: var(--font-display), "Nirmala UI", "Noto Sans Devanagari", sans-serif;
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
